@@ -1,0 +1,27 @@
+/* ==================================================
+   Matricule : 24145
+   Rôle      : couleurs, polices, boutons, grille (pour tout le site)
+   ================================================== */
+
+:root {
+  --indigo: #1e2f6b;   /* titres, fonds */
+  --vert: #1f7a3e;     /* boutons */
+  --orange: #ffa53b;   /* repères, bandeau */
+  --brume: #eef2fa;    /* sections claires */
+  --encre: #1c2542;    /* texte */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--encre);
+  font-family: system-ui, sans-serif;
+}
+
+.conteneur {
+  width: min(100% - 2rem, 1180px);
+  margin-inline: auto;
+}
+
+/* À faire : police, titres, .section, .bouton, prefers-reduced-motion */
