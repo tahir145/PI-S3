@@ -3,4 +3,125 @@
    Rôle      : en-tête, menu, pied de page
    ================================================== */
 
-/* À faire : bandeau, menu ordinateur, menu téléphone, pied de page */
+/* Le haut de page reste visible quand on défile */
+#entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blanc);
+  border-block-end: 1px solid var(--trait);
+}
+
+.bandeau {
+  margin: 0;
+  padding: 0.35rem 1rem;
+  background: var(--orange);
+  color: var(--encre);
+  font-size: 0.875rem;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 72px;
+}
+
+.marque {
+  color: var(--indigo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Menu sur ordinateur */
+.menu {
+  display: flex;
+  gap: 1rem;
+  margin-inline-start: auto;
+}
+
+.menu a {
+  padding-block: 0.5rem;
+  border-block-end: 3px solid transparent;
+  color: var(--encre);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu a:hover { color: var(--bleu); }
+
+.menu a[aria-current] {
+  border-block-end-color: var(--orange);
+  font-weight: 700;
+}
+
+/* Recherche, langues, bouton du menu */
+.outils {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.outils button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--trait);
+  background: var(--blanc);
+  color: var(--indigo);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.outils button:hover { background: var(--brume); }
+
+#bouton-menu { display: none; }
+
+/* Pied de page */
+.pied {
+  padding-block: 2.5rem;
+  background: var(--indigo-fonce);
+  color: var(--blanc);
+}
+
+.pied a { color: var(--blanc); }
+
+/* Le contour indigo ne se voit pas sur le fond indigo foncé */
+.pied :focus-visible { outline-color: var(--blanc); }
+
+/* Téléphone et tablette */
+@media (max-width: 1024px) {
+  #bouton-menu { display: block; }
+
+  .outils { margin-inline-start: auto; }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100vh - 100%);
+    padding: 1rem;
+    overflow-y: auto;
+    background: var(--blanc);
+    border-block-end: 1px solid var(--trait);
+    visibility: hidden;   /* caché aussi pour la touche Tab */
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .menu.ouvert {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Petit téléphone : moins d'espace pour éviter le défilement de côté */
+@media (max-width: 480px) {
+  .entete { gap: 0.5rem; }
+  .outils button { width: 42px; }
+}
