@@ -13,7 +13,7 @@ function validerFormulaire(form, succes) {
   // À faire
 }
 
-/* type : "succes" ou "erreur". cle : clé du texte à afficher */
-function afficherMessage(zone, type, cle) {
+/* type : "succes" ou "erreur". texte : message à afficher */
+function afficherMessage(zone, type, texte) {
   // À faire
 }

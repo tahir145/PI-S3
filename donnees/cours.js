@@ -4,5 +4,5 @@
    ================================================== */
 
 const COURS = [
-  // Modèle : { filiere: "dsi", niveau: "L1", jour: 1, heure: 1, nom: "etudiant.cours.web", salle: "101" }
+  // Modèle : { filiere: "dsi", niveau: "L1", jour: 1, heure: 1, nom: "Développement web", salle: "101" }
 ];
