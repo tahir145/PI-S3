@@ -20,7 +20,7 @@ Projet étudiant réalisé en HTML, CSS et JavaScript. Ce n’est pas le site of
 
 - Le matricule en haut d’un fichier indique son responsable. Ne modifiez pas le fichier d’un autre membre.
 - Chacun travaille dans sa branche, puis ouvre une Pull Request vers `main`.
-- Aucun texte écrit directement dans les pages : utilisez une clé et `data-t`.
+- Le site est en français seulement : écrivez les textes directement dans les pages.
 
 ## Ouvrir le site
 

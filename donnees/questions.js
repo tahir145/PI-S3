@@ -4,5 +4,5 @@
    ================================================== */
 
 const QUESTIONS = [
-  // Modèle : { theme: "admission", question: "faq.q1", reponse: "faq.r1" }
+  // Modèle : { theme: "admission", question: "Texte de la question", reponse: "Texte de la réponse" }
 ];

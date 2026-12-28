@@ -57,26 +57,18 @@
   font-weight: 700;
 }
 
-/* Recherche, langues, bouton du menu */
-.outils {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.outils button {
+/* Bouton de recherche */
+#ouvrir-recherche {
   width: 44px;
   height: 44px;
   padding: 0;
   border: 1px solid var(--trait);
   background: var(--blanc);
   color: var(--indigo);
-  font-size: 0.875rem;
   cursor: pointer;
 }
 
-.outils button:hover { background: var(--brume); }
-
-#bouton-menu { display: none; }
+#ouvrir-recherche:hover { background: var(--brume); }
 
 /* Pied de page */
 .pied {
@@ -90,38 +82,22 @@
 /* Le contour indigo ne se voit pas sur le fond indigo foncé */
 .pied :focus-visible { outline-color: var(--blanc); }
 
-/* Téléphone et tablette */
+/* Téléphone et tablette : le menu passe sous le logo, sur plusieurs lignes */
 @media (max-width: 1024px) {
-  #bouton-menu { display: block; }
+  /* Le menu prend plus de place : le haut de page défile avec la page */
+  #entete { position: static; }
 
-  .outils { margin-inline-start: auto; }
+  .entete {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+  }
 
   .menu {
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
-    flex-direction: column;
-    gap: 0;
-    max-height: calc(100vh - 100%);
-    padding: 1rem;
-    overflow-y: auto;
-    background: var(--blanc);
-    border-block-end: 1px solid var(--trait);
-    visibility: hidden;   /* caché aussi pour la touche Tab */
-    opacity: 0;
-    transform: translateY(-0.5rem);
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    order: 1;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    width: 100%;
+    margin-inline-start: 0;
   }
-
-  .menu.ouvert {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Petit téléphone : moins d'espace pour éviter le défilement de côté */
-@media (max-width: 480px) {
-  .entete { gap: 0.5rem; }
-  .outils button { width: 42px; }
 }
