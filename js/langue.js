@@ -24,6 +24,21 @@ function appliquerTextes(zone = document) {
   zone.querySelectorAll("[data-t]").forEach((element) => {
     element.textContent = t(element.dataset.t);
   });
+  // Boutons sans texte, comme la loupe : le texte va dans aria-label
+  zone.querySelectorAll("[data-t-label]").forEach((element) => {
+    element.setAttribute("aria-label", t(element.dataset.tLabel));
+  });
+}
+
+/* Renvoie la langue choisie lors de la dernière visite */
+function lireLangue() {
+  try {
+    const code = localStorage.getItem("langue");
+    if (code === "fr" || code === "ar" || code === "en") return code;
+  } catch (erreur) {
+    // Certains navigateurs bloquent localStorage
+  }
+  return "fr";
 }
 
 /* Enregistre une fonction à exécuter à chaque changement de langue */
@@ -33,10 +48,14 @@ function surChangementLangue(action) {
 
 /* Change la langue : "fr", "ar" ou "en" */
 function changerLangue(code) {
-  // À faire :
-  // 1. changer la valeur de langue
-  // 2. enregistrer le choix dans localStorage (avec try/catch)
-  // 3. changer lang et dir sur la balise html
-  // 4. appeler appliquerTextes()
-  // 5. exécuter les fonctions de actionsLangue
+  langue = code;
+  try {
+    localStorage.setItem("langue", code);
+  } catch (erreur) {
+    // Le choix n'est pas gardé, mais la page change quand même
+  }
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+  appliquerTextes();
+  actionsLangue.forEach((action) => action());
 }
