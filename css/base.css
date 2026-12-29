@@ -107,3 +107,21 @@ h1, h2, h3 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Onglets et filtres */
+.onglets, .puces { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
+.onglets { gap: 0; border-block-end: 2px solid var(--indigo); }
+.onglets button, .puces button {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--indigo);
+  background: var(--blanc);
+  color: var(--indigo);
+  cursor: pointer;
+}
+.onglets button { border-color: transparent; }
+.onglets [aria-pressed="true"], .puces [aria-pressed="true"] {
+  background: var(--indigo);
+  color: var(--blanc);
+  font-weight: 600;
+}
