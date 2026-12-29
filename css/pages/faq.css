@@ -1,6 +1,15 @@
 /* ==================================================
-   Matricule : 24059
+   Matricule : 25013
    Rôle      : style de la page Questions fréquentes
    ================================================== */
 
-/* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+#liste-questions details {
+  border-bottom: 1px solid var(--trait);
+  padding-block: 1rem;
+}
+
+#liste-questions summary {
+  color: var(--indigo);
+  font-weight: 600;
+  cursor: pointer;
+}
