@@ -1,6 +1,41 @@
 /* ==================================================
-   Matricule : 25101
+   Matricule : 24145
    Rôle      : style de la page Formations
    ================================================== */
 
-/* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+label[for="mot"] {
+  display: block;
+  font-weight: 600;
+}
+
+#mot {
+  width: 28rem;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+}
+
+.formation {
+  padding-block: 1.5rem;
+  border-block-start: 2px solid var(--indigo);
+  scroll-margin-block-start: 120px; /* le menu fixe ne cache pas le titre */
+}
+
+.formation h2 { margin: 0; }
+
+.formation .type {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.875rem;
+}
+
+.formation summary {
+  color: var(--indigo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formation a { color: var(--bleu); }
+
+.suite { margin-block: 2rem 4rem; }

@@ -1,5 +1,5 @@
 <!--
-  Matricule : 25101
+  Matricule : 24145
   Page      : Formations
 -->
 <!DOCTYPE html>
@@ -19,8 +19,23 @@
 
   <main class="conteneur">
     <h1>Formations</h1>
-    <!-- À faire : Recherche et filtres -->
-    <!-- À faire : Liste des 5 licences et 2 masters -->
+    <p>Cinq licences et deux masters dans les métiers du numérique.</p>
+
+    <label for="mot">Chercher une matière ou un outil</label>
+    <input type="search" id="mot" placeholder="Exemple : Python">
+
+    <div class="puces" id="types">
+      <button type="button" data-valeur="tous" aria-pressed="true">Toutes</button>
+      <button type="button" data-valeur="licence" aria-pressed="false">Licences</button>
+      <button type="button" data-valeur="master" aria-pressed="false">Masters</button>
+    </div>
+
+    <p id="nombre" role="status"></p>
+
+    <!-- La liste est créée par js/pages/formations.js -->
+    <div id="liste-formations"></div>
+
+    <p class="suite"><a class="bouton" href="admission.html">Voir les conditions d’admission</a></p>
   </main>
 
   <div id="pied"></div>
