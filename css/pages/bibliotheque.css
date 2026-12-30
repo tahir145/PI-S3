@@ -3,4 +3,169 @@
    Rôle      : style de la page Bibliothèque
    ================================================== */
 
-/* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+.page-bibliotheque {
+   padding-top: 1.25rem;
+   padding-bottom: 3rem;
+}
+
+.page-bibliotheque h1 {
+   margin: 1rem 0 1.25rem;
+   font-size: 2rem;
+}
+
+.onglets {
+   display: flex;
+   align-items: stretch;
+   gap: 0.35rem;
+   border-bottom: 2px solid var(--indigo);
+   margin-bottom: 0.75rem;
+}
+
+.onglets button {
+   padding: 0.65rem 1.15rem;
+   border: 1px solid transparent;
+   border-bottom: 0;
+   background: var(--blanc);
+   color: var(--encre);
+   font-size: 0.9rem;
+   cursor: pointer;
+}
+
+.onglets button[aria-pressed="true"] {
+   background: var(--indigo);
+   color: var(--blanc);
+   font-weight: 600;
+}
+
+.titre-exemple {
+   margin: 0.8rem 0 1rem;
+   font-size: 0.9rem;
+}
+
+.champ-recherche {
+   display: flex;
+   flex-direction: column;
+   gap: 0.25rem;
+   width: min(100%, 450px);
+   margin-bottom: 0.75rem;
+}
+
+.champ-recherche label {
+   font-size: 0.9rem;
+}
+
+.champ-recherche input {
+   width: 100%;
+   min-height: 42px;
+   padding: 0.45rem 0.65rem;
+   border: 1px solid var(--trait);
+   border-radius: 2px;
+   background: var(--blanc);
+   color: var(--encre);
+}
+
+.puces {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.35rem;
+   margin: 0.75rem 0;
+}
+
+.puces button {
+   min-height: 38px;
+   padding: 0.35rem 0.85rem;
+   border: 1px solid var(--indigo);
+   border-radius: 0;
+   background: var(--blanc);
+   color: var(--indigo);
+   font-size: 0.85rem;
+   cursor: pointer;
+}
+
+.puces button[aria-pressed="true"] {
+   background: var(--indigo);
+   color: var(--blanc);
+   font-weight: 600;
+}
+
+#nombre-livres {
+   margin: 0.65rem 0 0.75rem;
+   font-size: 0.9rem;
+}
+
+.grille-livres {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 0.65rem 1rem;
+}
+
+.carte-livre {
+   min-height: 112px;
+   padding: 0.65rem 0.8rem;
+   border: 1px solid var(--trait);
+   border-left: 5px solid var(--indigo);
+   background: var(--blanc);
+}
+
+.carte-livre h3 {
+   margin: 0 0 0.25rem;
+   font-size: 0.95rem;
+}
+
+.etat-livre {
+   margin: 0.15rem 0 0.45rem;
+   font-size: 0.85rem;
+}
+
+.carte-livre button {
+   min-height: 34px;
+   padding: 0.35rem 0.9rem;
+   border: 1px solid var(--vert);
+   border-radius: 2px;
+   background: var(--vert);
+   color: var(--blanc);
+   font-size: 0.85rem;
+   cursor: pointer;
+}
+
+.carte-livre button:hover {
+   background: var(--vert-fonce);
+   border-color: var(--vert-fonce);
+}
+
+.carte-livre button.annuler {
+   border-color: var(--indigo);
+   background: var(--blanc);
+   color: var(--indigo);
+}
+
+.carte-livre button.annuler:hover {
+   background: var(--brume);
+}
+
+.message-vide {
+   padding: 0.8rem;
+   background: var(--brume);
+   color: var(--gris);
+}
+
+[hidden] {
+   display: none !important;
+}
+
+@media (max-width: 900px) {
+   .grille-livres {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+}
+
+@media (max-width: 640px) {
+   .grille-livres {
+      grid-template-columns: 1fr;
+   }
+
+   .onglets,
+   .puces {
+      flex-wrap: wrap;
+   }
+}
