@@ -3,11 +3,14 @@
    Rôle      : fonctions de la page Admission
    ================================================== */
 
-/* réponse selon la série : C, D et T sont acceptées */
+/* réponse selon la série : C, D et T sont acceptées, mais D ne permet pas d’entrer en IDS */
 function verifierSerie(serie) {
   if (serie === "") return "";
 
-  if (["C", "D", "T"].includes(serie)) {
+  if (serie === "D") {
+    return "Votre série est acceptée, sauf en licence IDS, qui demande un bac C ou T.";
+  }
+  if (["C", "T"].includes(serie)) {
     return "Votre série est acceptée. Formulez vos vœux sur la plateforme nationale.";
   }
   if (serie === "equivalent") {

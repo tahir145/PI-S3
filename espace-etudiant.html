@@ -1,5 +1,5 @@
 <!--
-  Matricule : 24169
+  Matricule : 24145
   Page      : Espace étudiant
 -->
 <!DOCTYPE html>
@@ -19,8 +19,146 @@
 
   <main class="conteneur">
     <h1>Espace étudiant</h1>
-    <!-- À faire : Emploi du temps par filière et niveau -->
-    <!-- À faire : Calcul de la moyenne -->
+
+    <div class="onglets" id="onglets">
+      <button type="button" data-onglet="emploi">Emploi du temps</button>
+      <button type="button" data-onglet="moyenne">Ma moyenne</button>
+      <button type="button" data-onglet="reglement">Calendrier et règlement</button>
+    </div>
+
+    <section id="emploi" class="partie">
+      <h2>Emploi du temps</h2>
+      <p class="note">Données d’exemple : ce ne sont pas les vrais horaires de SupNum.</p>
+
+      <div class="choix">
+        <div>
+          <label for="filiere">Filière</label>
+          <select id="filiere">
+            <option value="dsi">DSI</option>
+            <option value="rss">RSS</option>
+            <option value="dwm">DWM</option>
+            <option value="ids">IDS</option>
+            <option value="isca">ISCA</option>
+          </select>
+        </div>
+        <div>
+          <label for="niveau">Niveau</label>
+          <select id="niveau">
+            <option>L1</option>
+            <option>L2</option>
+            <option>L3</option>
+          </select>
+        </div>
+        <button type="button" class="bouton-clair" id="imprimer">Imprimer</button>
+      </div>
+
+      <!-- Les lignes sont créées par js/pages/etudiant.js -->
+      <table id="tableau-emploi">
+        <caption id="titre-emploi"></caption>
+        <thead>
+          <tr>
+            <th scope="col">Jour</th>
+            <th scope="col">8h – 10h</th>
+            <th scope="col">10h15 – 12h15</th>
+            <th scope="col">15h – 17h</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="emploi-vide" role="status" hidden>Aucun emploi du temps pour ce choix.</p>
+    </section>
+
+    <section id="moyenne" class="partie">
+      <h2>Calculer ma moyenne</h2>
+      <p>Écrivez vos notes sur 20. Vous pouvez laisser une case vide.</p>
+
+      <table id="tableau-notes">
+        <thead>
+          <tr>
+            <th scope="col">Module</th>
+            <th scope="col">Crédits</th>
+            <th scope="col">Note sur 20</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Programmation</td>
+            <td>8</td>
+            <td><input type="text" inputmode="decimal" data-credits="8" aria-label="Note de Programmation"></td>
+          </tr>
+          <tr>
+            <td>Web et bases de données</td>
+            <td>8</td>
+            <td><input type="text" inputmode="decimal" data-credits="8" aria-label="Note de Web et bases de données"></td>
+          </tr>
+          <tr>
+            <td>Mathématiques</td>
+            <td>6</td>
+            <td><input type="text" inputmode="decimal" data-credits="6" aria-label="Note de Mathématiques"></td>
+          </tr>
+          <tr>
+            <td>Projet intégrateur</td>
+            <td>5</td>
+            <td><input type="text" inputmode="decimal" data-credits="5" aria-label="Note de Projet intégrateur"></td>
+          </tr>
+          <tr>
+            <td>Langues et communication</td>
+            <td>3</td>
+            <td><input type="text" inputmode="decimal" data-credits="3" aria-label="Note de Langues et communication"></td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="resultat" role="status"></p>
+      <p class="note">Calcul indicatif, avec des modules et des crédits d’exemple.</p>
+    </section>
+
+    <section id="reglement" class="partie">
+      <h2>Calendrier</h2>
+      <p>L’année compte deux semestres et une session de rattrapage à la fin de l’année.</p>
+      <ul>
+        <li><strong>Semestres impairs (S1, S3, S5) :</strong> d’octobre à janvier.</li>
+        <li><strong>Semestres pairs (S2, S4, S6) :</strong> de février à juin.</li>
+      </ul>
+
+      <table class="petit">
+        <caption>Inscriptions et réinscriptions 2026-2027</caption>
+        <thead>
+          <tr><th scope="col">Niveau</th><th scope="col">Dates</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Licence</td><td>Du 5 au 23 octobre 2026</td></tr>
+          <tr><td>Master</td><td>Du 13 au 27 octobre 2026</td></tr>
+        </tbody>
+      </table>
+
+      <div class="telecharger">
+        <a class="bouton" href="documents/calendrier-2025-2026.pdf" target="_blank">Voir le calendrier 2025-2026</a>
+        <a class="bouton-clair" href="documents/calendrier-2025-2026.pdf" download>Télécharger (PDF)</a>
+      </div>
+      <p class="note">C’est le calendrier de l’année dernière. SupNum n’a pas encore publié le calendrier détaillé 2026-2027.</p>
+
+      <h2>Régime des études</h2>
+      <p>Les études suivent le décret n° 2016-044 du 21 mars 2016 sur le système LMD. Chaque étudiant signe une charte sur ses droits et ses devoirs.</p>
+      <dl class="regles">
+        <dt>Assiduité</dt>
+        <dd>La présence est obligatoire. Au-delà de 30 % d’absences dans un élément de module, l’étudiant ne passe pas la session principale de cet élément.</dd>
+        <dt>Évaluation</dt>
+        <dd>Contrôle continu, examen final ou les deux, selon le syllabus. Un élément est validé avec une moyenne d’au moins 10/20. Le rattrapage a lieu en fin d’année.</dd>
+        <dt>Passage en licence</dt>
+        <dd>De L1 en L2 : au moins 39 crédits et une moyenne annuelle d’au moins 10/20.</dd>
+        <dd>De L2 en L3 : L1 validée (60 crédits), au moins 39 crédits en L2 et une moyenne d’au moins 10/20.</dd>
+        <dt>Passage en master</dt>
+        <dd>De M1 en M2 : au moins 50 crédits et une moyenne annuelle d’au moins 10/20. Les éléments non validés doivent l’être en M2.</dd>
+        <dt>Diplômes</dt>
+        <dd>Licence : 180 crédits et au moins 10/20 au projet de fin d’études.</dd>
+        <dd>Master : 120 crédits et au moins 10/20 au mémoire, soutenu devant un jury.</dd>
+        <dt>Redoublement</dt>
+        <dd>Autorisé une fois. Une seconde fois demande une dérogation.</dd>
+        <dt>Fraude et plagiat</dt>
+        <dd>Note de zéro et passage devant le conseil de discipline, qui entend l’étudiant.</dd>
+      </dl>
+      <p><a href="https://supnum.mr/formations/calendrier-reglement/">Lire la page officielle sur supnum.mr</a></p>
+    </section>
   </main>
 
   <div id="pied"></div>

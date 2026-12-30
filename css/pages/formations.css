@@ -38,4 +38,75 @@ label[for="mot"] {
 
 .formation a { color: var(--bleu); }
 
+/* Fiche d'une formation */
+.fiche {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+  margin-block-start: 1rem;
+  padding: 1rem 1.5rem 1.5rem;
+  background: var(--brume);
+}
+
+.fiche h3 { margin-block: 1rem 0.25rem; }
+.fiche p { margin: 0; }
+
+.fiche ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* Le programme et les liens prennent toute la largeur */
+.fiche .large { grid-column: 1 / -1; }
+
+.infos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem 2rem;
+  margin: 0;
+}
+
+.infos dt {
+  color: var(--gris);
+  font-size: 0.875rem;
+}
+
+.infos dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.fiche table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fiche th,
+.fiche td {
+  padding: 0.6rem;
+  border-block-end: 1px solid var(--trait);
+  text-align: start;
+  vertical-align: top;
+}
+
+.fiche th { color: var(--indigo); }
+
+.fiche .liens {
+  display: flex;
+  gap: 2rem;
+  margin-block-start: 1.5rem;
+}
+
+/* Comment se passent les études */
+.pedagogie {
+  padding-block: 2rem;
+  border-block-start: 2px solid var(--indigo);
+}
+
+.trois-colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
 .suite { margin-block: 2rem 4rem; }
