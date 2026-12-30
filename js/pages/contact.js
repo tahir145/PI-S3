@@ -4,9 +4,12 @@
    ================================================== */
 
 /* utilise validerFormulaire */
-function preparerContact() {
-  // À faire
-}
+const formContact = document.querySelector("#form-contact");
+const reponse = document.querySelector("#reponse");
 
-/* Toujours en dernière ligne */
+validerFormulaire(formContact, () => {
+  formContact.reset();
+  afficherMessage(reponse, "succes", "Le formulaire est correct. Dans cette maquette, le message n’est pas envoyé.");
+});
+
 demarrer();
