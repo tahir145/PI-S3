@@ -9,6 +9,10 @@
 
 /* Matricule : 25021 | Page : Contact */
 
+/* Matricule : 25021 | Page : Contact */
+
+/* Matricule : 25021 | Page : Contact */
+
 #form-contact {
   max-width: 600px;
 }
@@ -18,6 +22,7 @@
   grid-template-columns: 3fr 2fr;
   gap: 2rem;
   align-items: start;
+  margin-bottom: 3rem;
 }
 
 .contact-colonnes h3 {
