@@ -4,3 +4,27 @@
    ================================================== */
 
 /* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+/* Matricule : 25021 | Page : Contact */
+/* Matricule : 25021 | Formulaires */
+
+/* Matricule : 25021 | Page : Contact */
+
+#form-contact {
+  max-width: 600px;
+}
+
+.contact-colonnes {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.contact-colonnes h3 {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.contact-colonnes h3 + p {
+  margin-top: 0.25rem;
+}

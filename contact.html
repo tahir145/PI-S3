@@ -1,3 +1,4 @@
+
 <!--
   Matricule : 25021
   Page      : Contact
@@ -12,16 +13,66 @@
   <link rel="stylesheet" href="css/entete.css">
   <link rel="stylesheet" href="css/recherche.css">
   <link rel="stylesheet" href="css/formulaires.css">
-  <link rel="stylesheet" href="css/pages/contact.css">
+ <link rel="stylesheet" href="css/pages/contact.css">
+ 
+
+
+
 </head>
 <body>
   <div id="entete"></div>
 
   <main class="conteneur">
-    <h1>Contact</h1>
-    <!-- À faire : Formulaire de contact -->
-    <!-- À faire : Coordonnées et horaires -->
-  </main>
+  <h1>Contact</h1>
+
+  <div class="contact-colonnes">
+    <section>
+      <h2>Écrire un message</h2>
+
+      <form id="form-contact" novalidate>
+        <div class="champ">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="nom" data-regle="nom" required>
+          <p class="erreur" id="nom-erreur" hidden></p>
+        </div>
+
+        <div class="champ">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" name="email" data-regle="email" required>
+          <p class="erreur" id="email-erreur" hidden></p>
+        </div>
+
+        <div class="champ">
+          <label for="telephone">Téléphone (facultatif)</label>
+          <input type="tel" id="telephone" name="telephone" data-regle="telephone">
+          <p class="erreur" id="telephone-erreur" hidden></p>
+        </div>
+
+        <div class="champ">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" data-regle="message" required></textarea>
+          <p class="erreur" id="message-erreur" hidden></p>
+        </div>
+
+        <button class="bouton">Envoyer le message</button>
+        <p id="reponse" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Coordonnées</h2>
+      <h3>Téléphone</h3>
+      <p>+222 45 24 45 44</p>
+      <h3>E-mail</h3>
+      <p>contact@supnum.mr</p>
+      <h3>Adresse</h3>
+      <p>Campus universitaire, BP 7527, Nouakchott</p>
+      <h3>Horaires</h3>
+      <p>Lundi à vendredi, 8h à 17h<br>Samedi, 8h à 12h</p>
+      <p><a href="faq.html">Consulter la FAQ</a></p>
+    </section>
+  </div>
+</main>
 
   <div id="pied"></div>
 
