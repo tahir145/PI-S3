@@ -4,3 +4,50 @@
    ================================================== */
 
 /* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+.onglets { display: flex; border-bottom: 1px solid var(--gris); }
+.onglets button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--indigo);
+  font: inherit;
+  cursor: pointer;
+}
+.onglets button.actif { background: var(--indigo); color: white; }
+
+#liste-offres { list-style: none; padding: 0; margin-bottom: 3rem; }
+#liste-offres li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--gris);
+}
+#liste-offres strong { display: block; color: var(--indigo); }
+#liste-offres a {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--indigo);
+  border-radius: 4px;
+  color: var(--indigo);
+  font-weight: bold;
+  text-decoration: none;
+}
+/* Formulaires moins larges */
+#form-offre,
+#form-diplome {
+  max-width: 600px;
+}
+
+#form-offre select {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+}
+
+/* Espace avant le pied de page */
+#offres,
+#publier,
+#verifier,
+#diplomes {
+  margin-bottom: 3rem;
+}

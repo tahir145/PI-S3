@@ -20,7 +20,22 @@ const REGLES = {
   message: {
     test: (valeur) => valeur.length >= 20,
     message: "Écrivez au moins 20 caractères."
-  }
+  },
+
+   texte: {
+    test: (v) => v.length >= 2,
+    message: "Écrivez au moins 2 caractères."
+  },
+  code: {
+    test: (v) => /^SN-\d{4}-\d{4}$/i.test(v),
+    message: "Écrivez un code comme SN-2026-0001."
+  },
+
+
+
+
+
+
 };
 
 
