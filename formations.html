@@ -1,5 +1,5 @@
 <!--
-  Matricule : 25101
+  Matricule : 24145
   Page      : Formations
 -->
 <!DOCTYPE html>
@@ -19,8 +19,41 @@
 
   <main class="conteneur">
     <h1>Formations</h1>
-    <!-- À faire : Recherche et filtres -->
-    <!-- À faire : Liste des 5 licences et 2 masters -->
+    <p>Cinq licences et deux masters dans les métiers du numérique.</p>
+
+    <label for="mot">Chercher une matière ou un outil</label>
+    <input type="search" id="mot" placeholder="Exemple : Oracle">
+
+    <div class="puces" id="types">
+      <button type="button" data-valeur="tous" aria-pressed="true">Toutes</button>
+      <button type="button" data-valeur="licence" aria-pressed="false">Licences</button>
+      <button type="button" data-valeur="master" aria-pressed="false">Masters</button>
+    </div>
+
+    <p id="nombre" role="status"></p>
+
+    <!-- La liste est créée par js/pages/formations.js -->
+    <div id="liste-formations"></div>
+
+    <section class="pedagogie">
+      <h2>Comment se passent les études ?</h2>
+      <div class="trois-colonnes">
+        <div>
+          <h3>Beaucoup de pratique</h3>
+          <p>Les cours magistraux occupent environ un quart des heures. Le reste se fait en travaux dirigés et en travaux pratiques.</p>
+        </div>
+        <div>
+          <h3>Des projets</h3>
+          <p>Les étudiants travaillent en projet dès le deuxième semestre. En 2025-2026, ils ont réalisé 158 projets de licence et une vingtaine de projets de master.</p>
+        </div>
+        <div>
+          <h3>Des certifications</h3>
+          <p>Tous les étudiants de licence préparent Pix en première année. SupNum est un centre de certification Pix.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="suite"><a class="bouton" href="admission.html">Voir les conditions d’admission</a></p>
   </main>
 
   <div id="pied"></div>

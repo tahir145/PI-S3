@@ -1,6 +1,64 @@
 /* ==================================================
-   Matricule : 25101
+   Matricule : 24145
    Rôle      : style de la page Admission
    ================================================== */
 
-/* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+.partie { padding-block-end: 4rem; }
+.partie a { color: var(--bleu); }
+
+/* Étapes */
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.etapes li {
+  padding-block-start: 1rem;
+  border-block-start: 3px solid var(--orange);
+}
+
+.etapes strong { color: var(--indigo); }
+.etapes span { display: block; }
+
+/* Série du baccalauréat */
+label[for="serie"] {
+  display: block;
+  font-weight: 600;
+}
+
+#serie {
+  width: 20rem;
+  min-height: 48px;
+  padding: 0.5rem;
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+  background: var(--blanc);
+}
+
+#reponse {
+  min-height: 1.6em; /* la page ne bouge pas quand la réponse apparaît */
+  color: var(--indigo);
+  font-weight: 600;
+}
+
+/* Places */
+table {
+  width: 36rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--trait);
+  text-align: start;
+}
+
+th {
+  background: var(--indigo);
+  color: var(--blanc);
+}

@@ -1,5 +1,5 @@
 <!--
-  Matricule : 25101
+  Matricule : 24145
   Page      : Admission
 -->
 <!DOCTYPE html>
@@ -19,9 +19,77 @@
 
   <main class="conteneur">
     <h1>Admission</h1>
-    <!-- À faire : Étapes d’inscription -->
-    <!-- À faire : Choix de la série du baccalauréat -->
-    <!-- À faire : Tableau des places -->
+    <p>Conditions, places et étapes pour entrer en licence ou en master.</p>
+
+    <div class="onglets" id="onglets">
+      <button type="button" data-onglet="licence">Licence</button>
+      <button type="button" data-onglet="master">Master</button>
+      <button type="button" data-onglet="frais">Frais et bourses</button>
+    </div>
+
+    <section id="licence" class="partie">
+      <h2>Entrer en licence</h2>
+      <ol class="etapes">
+        <li><strong>Avoir un baccalauréat C, D ou T</strong> <span>Ou un diplôme équivalent. La licence IDS demande un bac C ou T. Il n’y a pas de test.</span></li>
+        <li><strong>Formuler ses vœux</strong> <span>Sur la plateforme nationale <a href="https://etudiants-mesrs.app">etudiants-mesrs.app</a>.</span></li>
+        <li><strong>S’inscrire après l’affectation</strong> <span>Pour 2026-2027, les inscriptions ont eu lieu du 5 au 23 octobre 2026.</span></li>
+      </ol>
+
+      <h3>Ma série est-elle acceptée ?</h3>
+      <label for="serie">Série du baccalauréat</label>
+      <select id="serie">
+        <option value="">Choisir une série</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="T">T</option>
+        <option value="equivalent">Diplôme équivalent</option>
+        <option value="autre">Autre série</option>
+      </select>
+      <p id="reponse" role="status"></p>
+
+      <h3>Places en 2026-2027</h3>
+      <table>
+        <thead>
+          <tr><th scope="col">Licence</th><th scope="col">Places</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DSI</td><td>80</td></tr>
+          <tr><td>RSS</td><td>30</td></tr>
+          <tr><td>DWM</td><td>30</td></tr>
+          <tr><td>IDS</td><td>30</td></tr>
+          <tr><td>ISCA</td><td>30</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="master" class="partie">
+      <h2>Entrer en master</h2>
+      <p>Le recrutement se fait sur dossier, parmi les diplômés de licence de SupNum et d’autres établissements.</p>
+      <ul>
+        <li><strong>DEML :</strong> licence en informatique, systèmes d’information, développement ou data science.</li>
+        <li><strong>Cybersécurité :</strong> licence en informatique, réseaux, télécommunications ou sécurité.</li>
+      </ul>
+      <p>Le dossier se dépose sur <a href="https://etudiants-mesrs.app">etudiants-mesrs.app</a>. Pour 2026-2027, les inscriptions ont eu lieu du 13 au 27 octobre 2026.</p>
+
+      <h3>Places en 2026-2027</h3>
+      <table>
+        <thead>
+          <tr><th scope="col">Master</th><th scope="col">Places</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Data Engineering et Machine Learning (DEML)</td><td>25</td></tr>
+          <tr><td>Cybersécurité</td><td>25</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="frais" class="partie">
+      <h2>Frais et bourses</h2>
+      <p>SupNum ne demande aucun droit d’inscription.</p>
+      <p>Les bourses sur critères sociaux sont gérées par le ministère de l’Enseignement supérieur.</p>
+      <p>SupNum essaie chaque année d’offrir un ordinateur portable aux étudiants de première année.</p>
+      <p>Une autre question ? <a href="faq.html">Consulter la FAQ</a> ou <a href="contact.html">nous contacter</a>.</p>
+    </section>
   </main>
 
   <div id="pied"></div>

@@ -1,6 +1,158 @@
 /* ==================================================
-   Matricule : 24219
+   Matricule : 24145
    Rôle      : style de la page Accueil
    ================================================== */
 
-/* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+/* Présentation */
+.heros {
+  background: var(--indigo);
+  color: var(--blanc);
+}
+
+.heros .conteneur {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  padding-block: 3.5rem;
+}
+
+.heros h1 {
+  margin-block: 0 1rem;
+  color: var(--blanc);
+  font-size: 2.6rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+
+/* Sur le fond indigo, le bouton clair et le contour deviennent blancs */
+.heros .bouton-clair {
+  border-color: var(--blanc);
+  color: var(--blanc);
+}
+
+.heros .bouton-clair:hover { background-color: var(--indigo-fonce); }
+.heros :focus-visible { outline-color: var(--blanc); }
+
+/* Mur des 7 motifs */
+.mur {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem 1rem;
+}
+
+.mur a {
+  color: var(--blanc);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.mur a:hover { text-decoration: underline; }
+
+.motif {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 0.5rem;
+}
+
+.motif rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: apparaitre 0.4s ease-out backwards;
+}
+
+@keyframes apparaitre {
+  from { transform: scale(0); }
+}
+
+/* Accès rapides */
+.acces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 2rem;
+}
+
+.acces a {
+  padding-block: 1rem;
+  border-block-start: 2px solid var(--indigo);
+  color: var(--gris);
+  text-decoration: none;
+}
+
+.acces strong,
+.acces span { display: block; }
+
+.acces strong {
+  color: var(--indigo);
+  font-size: 1.125rem;
+}
+
+.acces a:hover strong { text-decoration: underline; }
+
+/* Chiffres et dates */
+.claire { background: var(--brume); }
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 4rem;
+}
+
+.chiffres,
+.dates,
+.actualites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+}
+
+.chiffres strong {
+  display: block;
+  color: var(--indigo);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.dates li {
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--trait);
+}
+
+.dates strong {
+  display: block;
+  color: var(--indigo);
+}
+
+/* Laboratoires et actualités */
+.labo { min-height: 5rem; }
+
+.actualites {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.actualites .date {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.875rem;
+}
+
+.suite a { color: var(--indigo); }
+
+.actualites a {
+  color: var(--indigo);
+  font-weight: 600;
+}

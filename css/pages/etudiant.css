@@ -1,6 +1,127 @@
 /* ==================================================
-   Matricule : 24169
+   Matricule : 24145
    Rôle      : style de la page Espace étudiant
    ================================================== */
 
-/* À faire : ordinateur, puis téléphone avec @media (max-width: 768px) */
+.partie { padding-block-end: 4rem; }
+.partie a { color: var(--bleu); }
+.partie li { margin-block-end: 0.5rem; }
+.note { color: var(--gris); }
+
+/* Choix de la filière et du niveau */
+.choix {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.choix label {
+  display: block;
+  font-weight: 600;
+}
+
+.choix select {
+  width: 10rem;
+  min-height: 48px;
+  padding: 0.5rem;
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+  background: var(--blanc);
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#tableau-notes { width: 44rem; }
+
+caption {
+  padding-block-end: 0.5rem;
+  color: var(--indigo);
+  font-weight: 600;
+  text-align: start;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border: 1px solid var(--trait);
+  text-align: start;
+}
+
+thead th {
+  background: var(--indigo);
+  color: var(--blanc);
+}
+
+tbody th { color: var(--indigo); }
+
+.salle {
+  display: block;
+  color: var(--gris);
+  font-size: 0.875rem;
+}
+
+/* Moyenne */
+#tableau-notes input {
+  width: 7rem;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+}
+
+#tableau-notes [aria-invalid="true"] { border: 2px solid var(--erreur); }
+
+#resultat {
+  min-height: 1.6em; /* la page ne bouge pas quand le résultat apparaît */
+  color: var(--indigo);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+#resultat.erreur { color: var(--erreur); }
+
+/* Calendrier et règlement */
+.petit { width: 36rem; }
+
+.telecharger {
+  display: flex;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+
+.partie .bouton { color: var(--blanc); }
+.partie a.bouton-clair { color: var(--indigo); }
+
+.regles {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 0.25rem 2rem;
+}
+
+.regles dt {
+  padding-block-start: 0.75rem;
+  color: var(--indigo);
+  font-weight: 600;
+}
+
+.regles dd {
+  grid-column: 2;
+  margin: 0;
+}
+
+/* La première réponse est sur la même ligne que son titre */
+.regles dt + dd { padding-block-start: 0.75rem; }
+
+/* Impression : seulement l'emploi du temps */
+@media print {
+  #entete,
+  #pied,
+  h1,
+  .onglets,
+  .choix { display: none; }
+}

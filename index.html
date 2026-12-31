@@ -1,5 +1,5 @@
 <!--
-  Matricule : 24219
+  Matricule : 24145
   Page      : Accueil
 -->
 <!DOCTYPE html>
@@ -17,12 +17,132 @@
 <body>
   <div id="entete"></div>
 
-  <main class="conteneur">
-    <h1>Accueil</h1>
-    <!-- À faire : Présentation et 2 boutons -->
-    <!-- À faire : Mur des 7 motifs -->
-    <!-- À faire : 6 accès rapides -->
-    <!-- À faire : Chiffres, dates, laboratoires, actualités -->
+  <main>
+    <section class="heros">
+      <div class="conteneur">
+        <div>
+          <h1>Apprendre les métiers du numérique à Nouakchott</h1>
+          <p>Cinq licences et deux masters publics, sans droits d’inscription.</p>
+          <div class="actions">
+            <a class="bouton" href="formations.html">Choisir une formation</a>
+            <a class="bouton-clair" href="admission.html">Conditions d’admission</a>
+          </div>
+        </div>
+
+        <!-- Les motifs sont ajoutés par js/pages/accueil.js -->
+        <div class="mur">
+          <a href="formations.html#dsi" data-motif="dsi">DSI</a>
+          <a href="formations.html#rss" data-motif="rss">RSS</a>
+          <a href="formations.html#dwm" data-motif="dwm">DWM</a>
+          <a href="formations.html#ids" data-motif="ids">IDS</a>
+          <a href="formations.html#isca" data-motif="isca">ISCA</a>
+          <a href="formations.html#deml" data-motif="deml">DEML</a>
+          <a href="formations.html#cyber" data-motif="cyber">Cybersécurité</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conteneur">
+      <h2>Que voulez-vous faire ?</h2>
+      <div class="acces">
+        <a href="espace-etudiant.html">
+          <strong>Voir mon emploi du temps</strong>
+          <span>Par filière et par niveau</span>
+        </a>
+        <a href="bibliotheque.html">
+          <strong>Chercher un livre</strong>
+          <span>Catalogue et réservation</span>
+        </a>
+        <a href="admission.html">
+          <strong>Préparer mon inscription</strong>
+          <span>Conditions, places et étapes</span>
+        </a>
+        <a href="entreprises.html">
+          <strong>Trouver un stage</strong>
+          <span>Stages, emplois et projets</span>
+        </a>
+        <a href="entreprises.html">
+          <strong>Vérifier un diplôme</strong>
+          <span>Avec le code écrit sur le document</span>
+        </a>
+        <a href="faq.html">
+          <strong>Poser une question</strong>
+          <span>Réponses aux questions fréquentes</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section claire">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <h2>L’Institut en chiffres</h2>
+          <ul class="chiffres">
+            <li><strong>800</strong> étudiants environ, dont 46 % d’étudiantes</li>
+            <li><strong>85,4 %</strong> de réussite en licence en 2025-2026</li>
+            <li><strong>95 %</strong> des diplômés répondants en emploi, en stage, en création d’entreprise ou en études (enquête 2026)</li>
+            <li><strong>158</strong> projets d’étudiants de licence en 2025-2026</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Dates à retenir</h2>
+          <ul class="dates">
+            <li><strong>Février à juin 2027</strong> Semestres pairs (S2, S4 et S6)</li>
+            <li><strong>Mi-février 2027</strong> Démarrage des nouveaux projets DevLab</li>
+            <li><strong>Fin de l’année</strong> Session de rattrapage</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conteneur">
+      <h2>Nos laboratoires</h2>
+      <div class="onglets" id="onglets-labos">
+        <button type="button" data-onglet="labo-ia">Données et IA</button>
+        <button type="button" data-onglet="labo-cyber">Cybersécurité</button>
+        <button type="button" data-onglet="labo-reseaux">Réseaux</button>
+        <button type="button" data-onglet="labo-iot">IoT et robotique</button>
+        <button type="button" data-onglet="labo-multimedia">Multimédia</button>
+      </div>
+      <div id="labo-ia" class="labo">
+        <h3>Données et intelligence artificielle</h3>
+        <p>Deux stations NVIDIA DGX Spark permettent d’entraîner et d’adapter des modèles d’IA sur place.</p>
+      </div>
+      <div id="labo-cyber" class="labo">
+        <h3>Cybersécurité</h3>
+        <p>Analyse de vulnérabilités, cryptographie appliquée et sécurité des systèmes.</p>
+      </div>
+      <div id="labo-reseaux" class="labo">
+        <h3>Réseaux</h3>
+        <p>Administration, routage, commutation et supervision des réseaux.</p>
+      </div>
+      <div id="labo-iot" class="labo">
+        <h3>Électronique, IoT et robotique</h3>
+        <p>Systèmes embarqués, capteurs et systèmes autonomes, comme les drones et les robots.</p>
+      </div>
+      <div id="labo-multimedia" class="labo">
+        <h3>Multimédia et réalité virtuelle</h3>
+        <p>Traitement d’images et environnements immersifs.</p>
+      </div>
+    </section>
+
+    <section class="section conteneur">
+      <h2>Actualités</h2>
+      <ul class="actualites">
+        <li>
+          <p class="date">16 décembre 2026</p>
+          <a href="https://supnum.mr/nasa-space-apps-le-projet-de-la-rim-team-de-supnum-publie-dans-voices-of-global-science/">NASA Space Apps : le projet de la « Rim team » est publié</a>
+        </li>
+        <li>
+          <p class="date">16 décembre 2026</p>
+          <a href="https://supnum.mr/supnum-et-lunfpa-signent-la-premiere-convention-du-programme-devlab/">SupNum et l’UNFPA signent la première convention du programme DevLab</a>
+        </li>
+        <li>
+          <p class="date">14 décembre 2026</p>
+          <a href="https://supnum.mr/renforcement-de-la-cooperation-academique-et-scientifique-le-directeur-de-supnum-en-visite-officielle-a-sousse/">Le Directeur de SupNum en visite officielle à Sousse</a>
+        </li>
+      </ul>
+      <p class="suite"><a href="https://supnum.mr/">Toutes les actualités sur supnum.mr</a></p>
+    </section>
   </main>
 
   <div id="pied"></div>
