@@ -19,9 +19,86 @@
 
   <main class="conteneur">
     <h1>Entreprises</h1>
-    <!-- À faire : Liste des offres -->
-    <!-- À faire : Formulaire : publier une offre -->
-    <!-- À faire : Formulaire : vérifier un diplôme -->
+
+    <div class="onglets">
+      <button type="button" data-cible="offres">Offres</button>
+      <button type="button" data-cible="publier">Publier une offre</button>
+      <button type="button" data-cible="verifier">Vérifier un diplôme</button>
+      <button type="button" data-cible="diplomes">Diplômés</button>
+    </div>
+
+    <section id="offres">
+      <p>Offres d’exemple</p>
+      <div id="filtres-offres">
+        <button type="button" class="puce" data-type="">Toutes</button>
+        <button type="button" class="puce" data-type="stage">Stages</button>
+        <button type="button" class="puce" data-type="emploi">Emplois</button>
+        <button type="button" class="puce" data-type="projet">Projets</button>
+      </div>
+      <ul id="liste-offres"></ul>
+    </section>
+
+    <section id="publier">
+      <h2>Publier une offre</h2>
+      <form id="form-offre" novalidate>
+        <div class="champ">
+          <label for="offre-type">Type</label>
+          <select id="offre-type" name="type" data-regle="texte" required>
+            <option value="">Choisir</option>
+            <option value="stage">Stage</option>
+            <option value="emploi">Emploi</option>
+            <option value="projet">Projet</option>
+          </select>
+          <p class="erreur" id="offre-type-erreur" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="offre-titre">Titre</label>
+          <input type="text" id="offre-titre" name="titre" data-regle="texte" required>
+          <p class="erreur" id="offre-titre-erreur" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="offre-entreprise">Entreprise</label>
+          <input type="text" id="offre-entreprise" name="entreprise" data-regle="texte" required>
+          <p class="erreur" id="offre-entreprise-erreur" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="offre-lieu">Ville</label>
+          <input type="text" id="offre-lieu" name="lieu" data-regle="texte" required>
+          <p class="erreur" id="offre-lieu-erreur" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="offre-duree">Durée</label>
+          <input type="text" id="offre-duree" name="duree" data-regle="texte" required>
+          <p class="erreur" id="offre-duree-erreur" hidden></p>
+        </div>
+        <div class="champ">
+          <label for="offre-email">Adresse e-mail</label>
+          <input type="email" id="offre-email" name="email" data-regle="email" required>
+          <p class="erreur" id="offre-email-erreur" hidden></p>
+        </div>
+        <button class="bouton">Publier l’offre</button>
+        <p id="reponse-offre" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section id="verifier">
+      <h2>Vérifier un diplôme</h2>
+      <form id="form-diplome" novalidate>
+        <div class="champ">
+          <label for="code">Code du diplôme (ex. SN-2026-0001)</label>
+          <input type="text" id="code" name="code" data-regle="code" required>
+          <p class="erreur" id="code-erreur" hidden></p>
+        </div>
+        <button class="bouton">Vérifier</button>
+        <p id="reponse-diplome" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section id="diplomes">
+      <h2>Diplômés</h2>
+      <p>Enquête 2026 : 42 diplômés sur 44 répondants sont en emploi, en stage, en création d’entreprise ou en études.</p>
+      <p>82 % de ceux qui ont déjà travaillé ont trouvé leur premier emploi en 3 mois ou moins.</p>
+    </section>
   </main>
 
   <div id="pied"></div>
