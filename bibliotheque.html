@@ -4,38 +4,64 @@
 -->
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bibliothèque</title>
+  <title>Bibliothèque - SupNum</title>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/entete.css">
-  <link rel="stylesheet" href="css/recherche.css">
-  <link rel="stylesheet" href="css/formulaires.css">
   <link rel="stylesheet" href="css/pages/bibliotheque.css">
 </head>
+
 <body>
   <div id="entete"></div>
 
-  <main class="conteneur">
+  <main class="conteneur page-bibliotheque">
     <h1>Bibliothèque</h1>
-    <!-- À faire : Recherche et filtres -->
-    <!-- À faire : Liste des livres, bouton Réserver -->
+
+    <div class="onglets" id="onglets" role="tablist" aria-label="Rubriques de la bibliothèque">
+      <button type="button" data-onglet="catalogue" aria-pressed="true" role="tab">
+        Catalogue
+      </button>
+      <button type="button" data-onglet="reservations" aria-pressed="false" role="tab">
+        Mes réservations
+      </button>
+    </div>
+
+    <section id="catalogue" aria-label="Catalogue des livres">
+      <p class="titre-exemple">Livres d'exemple</p>
+
+      <div class="champ-recherche">
+        <label for="recherche-livre">Titre du livre</label>
+        <input type="search" id="recherche-livre" autocomplete="off" placeholder="Rechercher un livre...">
+      </div>
+
+      <div class="puces" id="domaines" aria-label="Filtrer par domaine">
+        <button type="button" data-valeur="tous" aria-pressed="true">Tous</button>
+        <button type="button" data-valeur="prog" aria-pressed="false">Programmation</button>
+        <button type="button" data-valeur="reseau" aria-pressed="false">Réseaux</button>
+        <button type="button" data-valeur="data" aria-pressed="false">Données</button>
+        <button type="button" data-valeur="design" aria-pressed="false">Web</button>
+      </div>
+
+      <p id="nombre-livres" aria-live="polite">Livres trouvés : 12</p>
+      <div id="liste-livres" class="grille-livres"></div>
+    </section>
+
+    <section id="reservations" aria-label="Mes réservations" hidden>
+      <h2>Mes réservations</h2>
+      <div id="liste-reservations" class="grille-livres"></div>
+    </section>
   </main>
 
   <div id="pied"></div>
 
   <script src="js/outils.js"></script>
-  <script src="donnees/formations.js"></script>
-  <script src="donnees/cours.js"></script>
   <script src="donnees/livres.js"></script>
-  <script src="donnees/questions.js"></script>
-  <script src="donnees/offres.js"></script>
-  <script src="donnees/diplomes.js"></script>
   <script src="js/entete.js"></script>
-  <script src="js/recherche.js"></script>
-  <script src="js/formulaires.js"></script>
-  <script src="js/motifs.js"></script>
   <script src="js/pages/bibliotheque.js"></script>
 </body>
+
 </html>
